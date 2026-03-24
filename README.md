@@ -1,42 +1,52 @@
 # The "Idea-to-Code" Roadmap
 
-## Overview
-Input a concept, and it generates a list of required database tables and API endpoints.
+## Solution Summary
+Production-ready domain application.
 
-## Tech Stack
-- Python 3
-- Flask
-- SQLite + SQLAlchemy ORM
-- Gunicorn + Docker
-- Pytest + GitHub Actions CI
+This Phase-2 implementation is a domain-ready, deployable web application for **Developer Experience** workflows.
 
-## Features
-- Beautiful dashboard UI with status cards and responsive layout
-- Full CRUD for core work items
-- JSON API endpoints for integration (`/api/health`, `/api/items`)
-- Ready-to-deploy setup (Dockerfile, docker-compose, Procfile)
-- CI workflow for basic smoke checks
+## Core Capabilities
+- Responsive dashboard with KPI cards and recent activity table
+- Domain record lifecycle with full CRUD (web + API)
+- Dynamic schema fields tailored to this use case
+- Status pipeline: `captured, implementing, review, released`
+- Docker + Gunicorn deployment assets, CI checks, and Pytest tests
 
-## Local Run
-1. Create and activate a Python virtual environment.
-2. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-3. Run the app:
-   ```bash
-   python app.py
-   ```
-4. Open `http://localhost:5000/`.
+## Domain Model
+- Primary entity: **Idea Code Engineering Item**
+- Collection: **Idea Code Engineering Items**
+- Dynamic fields:
+- Repository (`repository` / text)
+- Impact Score (`impact_score` / number)
+- Technical Notes (`technical_notes` / textarea)
+
+## Operational Workflow
+1. Capture requirement
+2. Build implementation
+3. Review quality
+4. Release value
+
+## API
+- `GET /api/health`
+- `GET /api/schema`
+- `GET /api/records`
+- `POST /api/records`
+- `GET /api/metrics`
+
+## Run Locally
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python app.py
+```
 
 ## Docker Run
 ```bash
 docker compose up --build
 ```
 
-## Deploy
-- `Procfile` supports PaaS deployment (Render/Railway/Heroku-style)
-- `Dockerfile` supports container deployments (ECS, Fly.io, DigitalOcean, etc.)
-
 ## Proof of Concept
-See [proof-of-concept.md](proof-of-concept.md), [proof/demo-output.txt](proof/demo-output.txt), and [proof/ui-preview.svg](proof/ui-preview.svg).
+- [proof-of-concept.md](proof-of-concept.md)
+- [proof/demo-output.txt](proof/demo-output.txt)
+- [proof/ui-preview.svg](proof/ui-preview.svg)
